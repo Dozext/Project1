@@ -1,6 +1,6 @@
 using System;
 
-namespace Parrex
+namespace RPG
 {
     public abstract class Character
     {

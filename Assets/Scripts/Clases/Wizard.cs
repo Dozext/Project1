@@ -1,7 +1,6 @@
 using System;
-using Parrex;
 
-namespace harryppoter
+namespace RPG
 {
     public enum Listelement
     {

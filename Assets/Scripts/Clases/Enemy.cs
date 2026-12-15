@@ -1,7 +1,6 @@
 using System;
-using Parrex;
 
-namespace Tetranova
+namespace RPG
 {
     public class Enemy : Character
     {

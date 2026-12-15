@@ -1,6 +1,6 @@
 using System;
 
-namespace Parrex
+namespace RPG
 {
     public class Skill
     {
@@ -51,7 +51,7 @@ namespace Parrex
 
         public void Execute(Character user, Character? target = null)
         {
-            if (user is harryppoter.Wizard wizard && this.cost > 0)
+            if (user is Wizard wizard && this.cost > 0)
             {
                 if (wizard.Manna < this.cost)
                 {
@@ -81,7 +81,7 @@ namespace Parrex
                     break;
 
                 case SkillType.RestoreMana:
-                    if (user is harryppoter.Wizard wiz)
+                    if (user is Wizard wiz)
                     {
                         wiz.Manna = wiz.Manna + this.power;
                         Console.WriteLine($"✨ {user.NameChar} usa '{this.name}' (Coste {this.cost}) y regenera {this.power} de maná. (Maná actual: {wiz.Manna})");

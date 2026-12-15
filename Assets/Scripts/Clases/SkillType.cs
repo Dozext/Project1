@@ -1,4 +1,4 @@
-namespace Parrex
+namespace RPG
 {
     public enum SkillType
     {

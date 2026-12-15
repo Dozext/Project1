@@ -119,6 +119,3 @@ InitTestScene*.unity*
 .DS_Store
 Thumbs.db
 
-# Ignored class files (BattleManager)
-/[Aa]ssets/[Ss]cripts/[Bb]attle[Mm]anager.cs
-/[Aa]ssets/[Ss]cripts/[Bb]attle[Mm]anager.cs.meta

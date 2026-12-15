@@ -1,6 +1,6 @@
 using System;
 
-namespace Parrex
+namespace RPG
 {
     public class SpellBook : Weapon
     {

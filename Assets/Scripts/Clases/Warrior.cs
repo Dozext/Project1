@@ -1,7 +1,6 @@
 using System;
-using Parrex;
 
-namespace Mappe
+namespace RPG
 {
     public class Warrior : Character
     {
