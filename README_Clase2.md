@@ -1,8 +1,10 @@
-# Fase 2 — Integración de Sprites, Estadísticas Divididas y Submenú de Habilidades (Versión 2)
+[⬅ Clase 1](README_Clase1.md) | [Volver al índice](README.md)
 
-> **Prerrequisito:** Esta guía continúa directamente lo visto en la Fase 1 ([README.md](README.md)). Si aún no has creado tu primer `Canvas` ni conectado un botón básico con `BattleManager`, completa primero [README.md](README.md).
+# Clase 2 — Integración de Sprites, Estadísticas Divididas y Submenú de Habilidades
 
-En esta segunda fase evolucionaremos nuestra escena básica hacia una interfaz de combate completa, limpia y fácil de mantener, aplicando tres mejoras clave:
+> **Prerrequisito:** Esta guía continúa directamente lo visto en la [Clase 1](README_Clase1.md). Si aún no has creado tu primer `Canvas` ni conectado un botón básico con `BattleManager`, completa primero la Clase 1.
+
+En esta segunda clase evolucionaremos nuestra escena básica hacia una interfaz de combate completa, limpia y fácil de mantener, aplicando tres mejoras clave:
 
 1. **Integración de Sprites 2D reales:** Colocaremos el escenario de fondo y los sprites sin fondo del Mago (`Itachi`) y del Enemigo (`Drakula Oscuro`) incluidos en `Assets/Sprites/`.
 2. **Estadísticas divididas en paneles:** En lugar de mostrar todo el estado de un personaje en un solo bloque de texto, separaremos **Nombre/Clase**, **Vida**, **Maná**, **Ataque** y **Arma equipada** en componentes `TMP_Text` independientes dentro de paneles organizados.
@@ -61,7 +63,7 @@ En la carpeta `Assets/Sprites/` ya cuentas con las tres imágenes listas para us
 
 ## 2. Crear los Paneles de la Interfaz paso a paso
 
-> **Nota si vienes de la Fase 1:** Si dentro de tu objeto `UI` todavía tienes los textos y botones sueltos de la práctica anterior (`TextoJugador`, `TextoEnemigo`, `TextoLog`, `BtnAtacar`, `BtnHabilidad`), puedes eliminarlos o moverlos dentro de los nuevos paneles a medida que los vayas creando en los siguientes pasos.
+> **Nota si vienes de la Clase 1:** Si dentro de tu objeto `UI` todavía tienes los textos y botones sueltos de la práctica anterior (`TextoJugador`, `TextoEnemigo`, `TextoLog`, `BtnAtacar`, `BtnHabilidad`), puedes eliminarlos o moverlos dentro de los nuevos paneles a medida que los vayas creando en los siguientes pasos.
 
 ### Paso 2.1: Configurar la base del Canvas (`UI`)
 1. En la pestaña **Game** (barra superior), selecciona una resolución **`16:9`** (por ejemplo **`1280x720`** o **`1920x1080`**) y deja **Scale** en **`1x`**.
@@ -184,7 +186,7 @@ SampleScene
 
 ---
 
-## 4. Código de `BattleManager.cs` (Versión 2) explicado trozo a trozo
+## 4. Código de `BattleManager.cs` (Clase 2) explicado trozo a trozo
 
 Ahora actualizaremos `Assets/Scripts/BattleManager.cs` para alimentar todos los textos divididos y controlar la apertura/cierre de `PanelHabilidades`.
 
@@ -194,36 +196,32 @@ Agrupamos las referencias con `[Header(...)]` para que en el Inspector sea muy f
 ```csharp
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using Parrex;
-using Mappe;
-using harryppoter;
-using Tetranova;
+using RPG;
 
 public class BattleManager : MonoBehaviour
 {
     [Header("Panel Jugador (Estadísticas divididas)")]
-    [SerializeField] private TMP_Text txtNombreJugador;
-    [SerializeField] private TMP_Text txtVidaJugador;
-    [SerializeField] private TMP_Text txtManaJugador;
-    [SerializeField] private TMP_Text txtArmaJugador;
+    [SerializeField] private TMPro.TMP_Text txtNombreJugador;
+    [SerializeField] private TMPro.TMP_Text txtVidaJugador;
+    [SerializeField] private TMPro.TMP_Text txtManaJugador;
+    [SerializeField] private TMPro.TMP_Text txtArmaJugador;
 
     [Header("Panel Enemigo (Estadísticas divididas)")]
-    [SerializeField] private TMP_Text txtNombreEnemigo;
-    [SerializeField] private TMP_Text txtVidaEnemigo;
-    [SerializeField] private TMP_Text txtAtaqueEnemigo;
-    [SerializeField] private TMP_Text txtArmaEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtNombreEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtVidaEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtAtaqueEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtArmaEnemigo;
 
     [Header("Paneles Inferiores y Botones")]
-    [SerializeField] private TMP_Text textoLog;
+    [SerializeField] private TMPro.TMP_Text textoLog;
     [SerializeField] private GameObject panelHabilidades;
     [SerializeField] private Button btnAtacar;
     [SerializeField] private Button btnHabilidad;
 
     [Header("Textos de los 3 Botones de Habilidad (Opcional)")]
-    [SerializeField] private TMP_Text txtBtnSkill0;
-    [SerializeField] private TMP_Text txtBtnSkill1;
-    [SerializeField] private TMP_Text txtBtnSkill2;
+    [SerializeField] private TMPro.TMP_Text txtBtnSkill0;
+    [SerializeField] private TMPro.TMP_Text txtBtnSkill1;
+    [SerializeField] private TMPro.TMP_Text txtBtnSkill2;
 
     private Character jugador;
     private Enemy enemigo;
@@ -421,7 +419,7 @@ En `ActualizarUI()` repartimos cada propiedad de `jugador` y `enemigo` en su `TM
     {
         if (jugador.Skills == null) return;
 
-        TMP_Text[] textos = { txtBtnSkill0, txtBtnSkill1, txtBtnSkill2 };
+        TMPro.TMP_Text[] textos = { txtBtnSkill0, txtBtnSkill1, txtBtnSkill2 };
         for (int i = 0; i < textos.Length && i < jugador.Skills.Length; i++)
         {
             if (textos[i] != null && jugador.Skills[i] != null)
@@ -480,41 +478,37 @@ En cada uno de los siguientes botones, agrega un evento **`+`** en **Button → 
 
 ---
 
-## 6. Código completo de referencia (`BattleManager.cs` — Fase 2)
+## 6. Código completo de referencia (`BattleManager.cs` — Clase 2)
 
 ```csharp
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using Parrex;
-using Mappe;
-using harryppoter;
-using Tetranova;
+using RPG;
 
 public class BattleManager : MonoBehaviour
 {
     [Header("Panel Jugador (Estadísticas divididas)")]
-    [SerializeField] private TMP_Text txtNombreJugador;
-    [SerializeField] private TMP_Text txtVidaJugador;
-    [SerializeField] private TMP_Text txtManaJugador;
-    [SerializeField] private TMP_Text txtArmaJugador;
+    [SerializeField] private TMPro.TMP_Text txtNombreJugador;
+    [SerializeField] private TMPro.TMP_Text txtVidaJugador;
+    [SerializeField] private TMPro.TMP_Text txtManaJugador;
+    [SerializeField] private TMPro.TMP_Text txtArmaJugador;
 
     [Header("Panel Enemigo (Estadísticas divididas)")]
-    [SerializeField] private TMP_Text txtNombreEnemigo;
-    [SerializeField] private TMP_Text txtVidaEnemigo;
-    [SerializeField] private TMP_Text txtAtaqueEnemigo;
-    [SerializeField] private TMP_Text txtArmaEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtNombreEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtVidaEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtAtaqueEnemigo;
+    [SerializeField] private TMPro.TMP_Text txtArmaEnemigo;
 
     [Header("Paneles Inferiores y Botones")]
-    [SerializeField] private TMP_Text textoLog;
+    [SerializeField] private TMPro.TMP_Text textoLog;
     [SerializeField] private GameObject panelHabilidades;
     [SerializeField] private Button btnAtacar;
     [SerializeField] private Button btnHabilidad;
 
     [Header("Textos de los 3 Botones de Habilidad (Opcional)")]
-    [SerializeField] private TMP_Text txtBtnSkill0;
-    [SerializeField] private TMP_Text txtBtnSkill1;
-    [SerializeField] private TMP_Text txtBtnSkill2;
+    [SerializeField] private TMPro.TMP_Text txtBtnSkill0;
+    [SerializeField] private TMPro.TMP_Text txtBtnSkill1;
+    [SerializeField] private TMPro.TMP_Text txtBtnSkill2;
 
     private Character jugador;
     private Enemy enemigo;
@@ -675,7 +669,7 @@ public class BattleManager : MonoBehaviour
     {
         if (jugador.Skills == null) return;
 
-        TMP_Text[] textos = { txtBtnSkill0, txtBtnSkill1, txtBtnSkill2 };
+        TMPro.TMP_Text[] textos = { txtBtnSkill0, txtBtnSkill1, txtBtnSkill2 };
         for (int i = 0; i < textos.Length && i < jugador.Skills.Length; i++)
         {
             if (textos[i] != null && jugador.Skills[i] != null)

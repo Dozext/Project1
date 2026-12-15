@@ -1,4 +1,6 @@
-# Introducción a Unity: Jerarquía, Canvas (UI) y `BattleManager` paso a paso
+[⬅ Volver al índice](README.md) | [Clase 2 ➡](README_Clase2.md)
+
+# Clase 1 — Introducción a Unity: Jerarquía, Canvas (UI) y `BattleManager` paso a paso
 
 Guía paso a paso para entender cómo funciona **Unity**, cómo armar la **Jerarquía (Hierarchy)** con un **Canvas**, y cómo construir el script **`BattleManager`** **trozo a trozo** para conectar botones y textos de interfaz con tus clases de C#.
 
@@ -84,18 +86,14 @@ Aquí le decimos a Unity qué componentes de la escena vamos a controlar desde e
 ```csharp
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using Parrex;
-using Mappe;
-using harryppoter;
-using Tetranova;
+using RPG;
 
 public class BattleManager : MonoBehaviour
 {
     [Header("Referencias de UI")]
-    [SerializeField] private TMP_Text textoJugador;
-    [SerializeField] private TMP_Text textoEnemigo;
-    [SerializeField] private TMP_Text textoLog;
+    [SerializeField] private TMPro.TMP_Text textoJugador;
+    [SerializeField] private TMPro.TMP_Text textoEnemigo;
+    [SerializeField] private TMPro.TMP_Text textoLog;
     [SerializeField] private Button btnAtacar;
     [SerializeField] private Button btnHabilidad;
 
@@ -262,18 +260,14 @@ Aquí comprobamos si el enemigo cayó; si sigue vivo, contraataca y finalmente a
 ```csharp
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using Parrex;
-using Mappe;
-using harryppoter;
-using Tetranova;
+using RPG;
 
 public class BattleManager : MonoBehaviour
 {
     [Header("Referencias de UI")]
-    [SerializeField] private TMP_Text textoJugador;
-    [SerializeField] private TMP_Text textoEnemigo;
-    [SerializeField] private TMP_Text textoLog;
+    [SerializeField] private TMPro.TMP_Text textoJugador;
+    [SerializeField] private TMPro.TMP_Text textoEnemigo;
+    [SerializeField] private TMPro.TMP_Text textoLog;
     [SerializeField] private Button btnAtacar;
     [SerializeField] private Button btnHabilidad;
 
