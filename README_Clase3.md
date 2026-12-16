@@ -234,6 +234,19 @@ namespace RPG
         public static bool HayPosicionGuardada = false;
         public static Vector3 PosicionJugador;
 
+        // Reinicia los datos cada vez que presionas Play en el editor
+        // (NO se ejecuta al cambiar entre las escenas Mundo y Combate)
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ReiniciarAlDarPlay()
+        {
+            NombreEnemigo = "Drakula Oscuro";
+            AtaqueEnemigo = 20;
+            VidaEnemigo = 110;
+            PeleandoContraJefe = false;
+            JefeDerrotado = false;
+            HayPosicionGuardada = false;
+        }
+
         public static void PrepararCombate(string nombre, int ataque, int vida, bool esJefe, Vector3 posicionJugador)
         {
             NombreEnemigo = nombre;
