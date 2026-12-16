@@ -1,4 +1,4 @@
-[⬅ Clase 1](README_Clase1.md) | [Volver al índice](README.md)
+[⬅ Clase 1](README_Clase1.md) | [Volver al índice](README.md) | [Clase 3 ➡](README_Clase3.md)
 
 # Clase 2 — Integración de Sprites, Estadísticas Divididas y Submenú de Habilidades
 

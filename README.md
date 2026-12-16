@@ -12,6 +12,7 @@ Este README es el **índice principal**: aquí ves cómo está organizado el rep
 | :---: | :--- | :--- | :---: |
 | **1** | Introducción a Unity | Jerarquía, Canvas (UI), botones y primer `BattleManager` conectado a las clases de C# | [Abrir Clase 1](README_Clase1.md) |
 | **2** | Sprites y UI avanzada | Fondo y personajes 2D, estadísticas divididas en paneles y submenú con los 3 tipos de habilidad | [Abrir Clase 2](README_Clase2.md) |
+| **3** | Mundo estilo Pokémon | Mapa con Tilemaps, movimiento por casillas, encuentros con enemigos y transición a la escena de combate | [Abrir Clase 3](README_Clase3.md) |
 
 > Sigue las clases **en orden**: cada una parte del resultado de la anterior.
 
@@ -24,12 +25,15 @@ Clases-POO-Unity/
 ├── README.md                  ← Estás aquí (índice principal)
 ├── README_Clase1.md           ← Clase 1: Unity básico, Canvas y BattleManager
 ├── README_Clase2.md           ← Clase 2: Sprites, paneles y submenú de habilidades
+├── README_Clase3.md           ← Clase 3: Mundo estilo Pokémon y transición al combate
 ├── Docs/                      ← Imágenes usadas en las guías (prototipos de UI)
 ├── Assets/
 │   ├── Scenes/
-│   │   └── SampleScene.unity  ← Escena del combate
+│   │   ├── Mundo.unity        ← Escena del mapa estilo Pokémon (Clase 3)
+│   │   └── Combate.unity      ← Escena del combate por turnos (Clases 1 y 2)
 │   ├── Scripts/
-│   │   ├── BattleManager.cs   ← Conecta la UI de Unity con las clases POO
+│   │   ├── BattleManager.cs   ← Conecta la UI del combate con las clases POO
+│   │   ├── Mundo/             ← Movimiento por casillas, encuentros y transición (Clase 3)
 │   │   └── Clases/            ← Modelo del juego en C# puro (namespace RPG)
 │   │       ├── Character.cs   ← Clase base abstracta de los personajes
 │   │       ├── Wizard.cs      ← Mago (hereda de Character, usa maná y elemento)
@@ -58,7 +62,7 @@ Clases-POO-Unity/
    ```
    Si ya lo habías clonado y las imágenes aparecen "dañadas", ejecuta `git lfs pull`.
 3. Ábrelo desde **Unity Hub** → **Add** → selecciona la carpeta del proyecto.
-4. Abre `Assets/Scenes/SampleScene.unity` y presiona **Play**.
+4. Abre `Assets/Scenes/Mundo.unity` (o `Combate.unity` para ir directo a la batalla) y presiona **Play**.
 
 ---
 
