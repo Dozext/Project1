@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using RPG;
+using UnityEngine.SceneManagement;
 
 public class BattleManager : MonoBehaviour
 {
@@ -137,6 +138,8 @@ public class BattleManager : MonoBehaviour
             textoLog.text = $"¡VICTORIA! Has vencido a {enemigo.NameChar}.";
             ActualizarUI();
             DesactivarBotones();
+            DatosCombate.RegistrarVictoria();
+            Invoke(nameof(VolverAlMundo), 2.5f);
             return;
         }
 
@@ -149,6 +152,8 @@ public class BattleManager : MonoBehaviour
         {
             textoLog.text = "DERROTA: Has caído en batalla...";
             DesactivarBotones();
+            DatosCombate.HayPosicionGuardada = false;    
+            Invoke(nameof(VolverAlMundo), 2.5f);
         }
 
         ActualizarUI();
@@ -205,4 +210,9 @@ public class BattleManager : MonoBehaviour
     }
 
     private bool CombateTerminado() => jugador.LifePoint <= 0 || enemigo.LifePoint <= 0;
+
+    private void VolverAlMundo()
+    {
+        SceneManager.LoadScene("Mundo");
+    }
 }
